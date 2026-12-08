@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Oferta — Auditoria de Vazamento Financeiro PME | RMLabs Finance</title>
+    <meta name="description" content="Descubra onde sua PME está perdendo dinheiro. Auditoria financeira automática com IA, dashboards e plano de ação 5W2H. Teste grátis por 3 dias." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, a.btn, a.btn-gold, a.btn-ghost, label.mod { min-height: 2.75rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root{
+        --navy:#0B1F4A; --navy-2:#102A5E; --navy-deep:#071633;
+        --gold:#C9A227; --gold-2:#E3B93B; --gold-soft:#FFF6D8;
+        --bg:#F7F8FC; --surface:#FFFFFF; --surface-2:#EEF1F8;
+        --ink:#101828; --muted:#5B6B84; --line:#DCE2EE;
+        --green:#0E7A4A; --green-bg:#E6F4EC;
+        --red:#B42318; --red-bg:#FDECEA;
+        --amber:#8A6D00; --amber-bg:#FFF3C4;
+        --radius:18px;
+        --shadow:0 18px 40px rgba(11,31,74,.14);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#070F22; --surface:#0D1B36; --surface-2:#12244A;
+          --ink:#EDF1FA; --muted:#A9B6D1; --line:#24365E;
+          --gold-soft:#2A2307; --green-bg:#0C2E21; --red-bg:#3A1512; --amber-bg:#332A05;
+          --shadow:0 18px 40px rgba(0,0,0,.45);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;font-family:"Manrope",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+      a{color:inherit}
+      .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+      .mono{font-family:"JetBrains Mono",monospace}
+
+      /* HERO */
+      .hero{background:linear-gradient(160deg,var(--navy-deep) 0%,var(--navy) 52%,var(--navy-2) 100%);color:#fff;overflow:hidden;position:relative}
+      .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:64px solid rgba(201,162,39,.16);pointer-events:none}
+      .hero-in{padding:42px 0 52px;position:relative;z-index:1}
+      .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;font-size:.95rem}
+      .brand-mark{width:38px;height:38px;border-radius:10px;background:var(--gold);color:#0B1F4A;display:grid;place-items:center;font-weight:800;font-size:1rem;flex:none}
+      .brand small{display:block;font-weight:600;color:#B9C6E2;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+      .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:36px;align-items:center;margin-top:34px}
+      .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#EAF0FF;padding:7px 12px;border-radius:999px;font-size:.82rem;font-weight:700}
+      .pill i{width:8px;height:8px;border-radius:50%;background:#3DD68C;display:inline-block;flex:none}
+      h1{font-size:clamp(2rem,5vw,3.35rem);line-height:1.04;letter-spacing:-.03em;margin:18px 0 16px;font-weight:800}
+      h1 em{font-style:normal;color:var(--gold-2)}
+      .hero p.lead{font-size:clamp(1.02rem,2vw,1.2rem);color:#D3DDF2;margin:0 0 24px;max-width:34rem}
+      .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;border-radius:12px;padding:13px 20px;font-size:1rem;border:1px solid transparent;cursor:pointer;text-align:center}
+      .btn-gold{background:var(--gold);color:#0B1F4A}
+      .btn-gold:hover{background:var(--gold-2)}
+      .btn-whats{background:#25D366;color:#0B1F4A}
+      .btn-whats:hover{background:#1EBE5B}
+      .btn-whats svg{width:18px;height:18px;flex:none}
+      .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+      .btn-navy{background:var(--navy);color:#fff}
+      .btn-outline{background:var(--surface);color:var(--ink);border-color:var(--line)}
+      .micro{font-size:.86rem;color:#AFC0E4;margin-top:14px}
+      .micro strong{color:#fff}
+
+      /* Dashboard mock */
+      .mock{background:#fff;color:#101828;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden}
+      .mock-top{background:#0B1F4A;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+      .mock-top b{font-size:.92rem}
+      .mock-top span{font-size:.75rem;color:#B9C6E2;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+      .mock-body{padding:18px}
+      .mock-kpi{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+      .kpi{border:1px solid #E3E8F2;border-radius:14px;padding:12px 14px}
+      .kpi small{display:block;color:#667085;font-weight:700;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase}
+      .kpi strong{font-size:1.25rem;letter-spacing:-.02em}
+      .kpi .down{color:#B42318}.kpi .up{color:#0E7A4A}
+      .finding{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px dashed #E3E8F2}
+      .finding:first-of-type{border-top:0}
+      .tag{flex:none;font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:5px 8px;border-radius:999px}
+      .tag-red{background:#FDECEA;color:#B42318}.tag-amber{background:#FFF3C4;color:#8A6D00}.tag-green{background:#E6F4EC;color:#0E7A4A}
+      .finding b{font-size:.92rem;display:block}
+      .finding p{margin:2px 0 0;color:#5B6B84;font-size:.85rem}
+      .mock-note{font-size:.75rem;color:#8492AB;padding:0 18px 16px;margin:0}
+
+      /* Sections */
+      section{padding:56px 0}
+      .kicker{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+      @media (prefers-color-scheme: dark){.kicker{color:var(--gold-2)}}
+      h2{font-size:clamp(1.55rem,3.4vw,2.25rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 12px}
+      .sub{color:var(--muted);max-width:44rem;margin:0 0 28px;font-size:1.02rem}
+
+      .pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+      .pain{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+      .pain h3{margin:0 0 8px;font-size:1.02rem}
+      .pain p{margin:0;color:var(--muted);font-size:.94rem}
+      .pain .n{font-family:"JetBrains Mono",monospace;color:var(--gold);font-weight:700;font-size:.85rem;display:block;margin-bottom:10px}
+
+      .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
+      .step{background:var(--navy);color:#fff;border-radius:var(--radius);padding:22px;position:relative;overflow:hidden}
+      .step::before{counter-increment:step;content:counter(step,decimal-leading-zero);font-family:"JetBrains Mono",monospace;font-size:2.6rem;font-weight:700;color:rgba(255,255,255,.14);position:absolute;right:14px;top:6px}
+      .step h3{margin:0 0 8px;font-size:1.05rem;padding-right:52px}
+      .step p{margin:0;color:#C7D3EC;font-size:.93rem}
+
+      /* Calculator / modules */
+      .calc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:start}
+      .panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;min-width:0;overflow:hidden}
+      .panel h3{margin:0 0 4px;font-size:1.1rem}
+      .panel .hint{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+      .base-row{display:flex;justify-content:space-between;gap:10px 14px;align-items:center;flex-wrap:wrap;background:var(--surface-2);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+      .base-row>div{min-width:0;flex:1 1 220px}
+      .base-row b{display:block}
+      .base-row span{color:var(--muted);font-size:.86rem}
+      .price{font-family:"JetBrains Mono",monospace;font-weight:700;white-space:nowrap}
+      label.mod{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;width:100%;max-width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px;cursor:pointer;font:inherit;color:inherit}
+      label.mod>span:nth-child(2){min-width:0;flex:1 1 180px}
+      label.mod:has(input:checked){border-color:var(--gold);background:var(--gold-soft)}
+      label.mod input{width:20px;height:20px;accent-color:var(--navy);margin-top:2px;flex:none}
+      label.mod b{display:block;font-size:.98rem}
+      label.mod small{color:var(--muted);display:block;margin-top:2px;line-height:1.45}
+      label.mod .price{margin-left:auto;padding-left:8px;white-space:normal;text-align:right}
+      .summary{position:sticky;top:16px;background:var(--navy);color:#fff;border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+      .summary h3{margin:0 0 6px;font-size:1.05rem;color:#B9C6E2;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}
+      .total{font-size:2.5rem;font-weight:800;letter-spacing:-.03em;line-height:1;margin:8px 0 2px}
+      .total small{font-size:1rem;color:#B9C6E2;font-weight:600}
+      .summary ul{list-style:none;padding:0;margin:16px 0;border-top:1px solid rgba(255,255,255,.16)}
+      .summary li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.92rem;color:#DCE5F7}
+      .summary .btn{width:100%;margin-top:6px}
+      .summary .note{font-size:.82rem;color:#AFC0E4;margin:12px 0 0;text-align:center}
+      .badge-complete{display:none;background:var(--gold);color:#0B1F4A;font-weight:800;font-size:.78rem;border-radius:999px;padding:5px 10px;margin-top:10px}
+      .badge-complete.show{display:inline-block}
+
+      /* Pricing cards */
+      .plans{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+      .plan{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column}
+      .plan.featured{border-color:var(--gold);box-shadow:var(--shadow);position:relative}
+      .plan .flag{position:absolute;top:-13px;left:22px;background:var(--gold);color:#0B1F4A;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+      .plan h3{margin:2px 0 6px;font-size:1.15rem}
+      .plan .desc{color:var(--muted);font-size:.93rem;margin:0 0 16px}
+      .plan .amount{font-size:2.15rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+      .plan .amount small{font-size:.95rem;color:var(--muted);font-weight:600}
+      .plan ul{list-style:none;padding:0;margin:18px 0 22px;flex:1}
+      .plan li{padding:7px 0 7px 28px;position:relative;font-size:.95rem;border-bottom:1px dashed var(--line)}
+      .plan li:last-child{border-bottom:0}
+      .plan li::before{content:"✓";position:absolute;left:2px;top:7px;color:var(--green);font-weight:800}
+      .plan .btn{width:100%}
+
+      /* Founder offer */
+      .founder{background:var(--navy);color:#fff;border-radius:24px;padding:28px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;position:relative;overflow:hidden;border:2px solid var(--gold)}
+      .founder::after{content:"";position:absolute;left:-70px;bottom:-90px;width:220px;height:220px;border-radius:50%;border:36px solid rgba(201,162,39,.14);pointer-events:none}
+      .founder-flag{display:inline-flex;background:var(--gold);color:#0B1F4A;font-size:.76rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:6px 11px;border-radius:999px;margin-bottom:14px}
+      .founder h2{color:#fff;margin-bottom:10px}
+      .founder h2 em{font-style:normal;color:var(--gold-2)}
+      .founder p{color:#D3DDF2;margin:0 0 16px;font-size:1rem;max-width:32rem}
+      .founder ul{list-style:none;padding:0;margin:0}
+      .founder li{padding:7px 0 7px 28px;position:relative;font-size:.96rem;color:#EDF1FA;border-bottom:1px solid rgba(255,255,255,.12)}
+      .founder li:last-child{border-bottom:0}
+      .founder li::before{content:"✓";position:absolute;left:2px;top:7px;color:var(--gold-2);font-weight:800}
+      .founder-side{background:#fff;color:#101828;border-radius:18px;padding:22px;position:relative;z-index:1;align-self:start}
+      .founder-side small{display:block;color:#667085;font-weight:700;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px}
+      .founder-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+      .founder-price .old{color:#98A2B3;text-decoration:line-through;font-weight:700;font-size:1.05rem}
+      .founder-price .new{font-size:2.3rem;font-weight:800;letter-spacing:-.03em;line-height:1;color:#0B1F4A}
+      .founder-price .per{color:#5B6B84;font-weight:600}
+      .founder-side p{color:#5B6B84;font-size:.9rem;margin:12px 0 16px}
+      .founder-side .btn{width:100%}
+      .founder-side .note{font-size:.8rem;color:#8492AB;text-align:center;margin:10px 0 0}
+      @media (max-width:860px){.founder{grid-template-columns:1fr;padding:22px}}
+
+      .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+      .trust div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+      .trust b{display:block;margin-bottom:5px;font-size:.95rem}
+      .trust p{margin:0;color:var(--muted);font-size:.87rem}
+
+      details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:10px}
+      summary{font-weight:700;cursor:pointer;padding:12px 0;display:flex;align-items:center}
+      details p{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+      details a{color:var(--navy);font-weight:700}
+      @media (prefers-color-scheme: dark){details a{color:var(--gold-2)}}
+
+      .final{background:var(--navy);color:#fff;border-radius:24px;padding:36px 28px;text-align:center}
+      .final h2{color:#fff}
+      .final p{color:#C7D3EC;max-width:36rem;margin:0 auto 22px}
+      .final .cta-row{justify-content:center}
+      .final .micro{color:#AFC0E4}
+
+      footer{padding:28px 0 110px;color:var(--muted);font-size:.88rem}
+      footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;align-items:center}
+      footer a{font-weight:700;text-decoration:none}
+
+      .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding:10px 16px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));display:none;gap:10px;align-items:center;box-shadow:0 -8px 24px rgba(11,31,74,.12)}
+      .stickybar .txt{flex:1;min-width:0}
+      .stickybar .txt b{display:block;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .stickybar .txt span{font-size:.8rem;color:var(--muted)}
+      .stickybar .btn{flex:none;padding:11px 16px}
+
+      @media (max-width:860px){
+        .hero-grid,.calc,.plans{grid-template-columns:1fr}
+        .pain-grid,.steps{grid-template-columns:1fr}
+        .trust{grid-template-columns:1fr 1fr}
+        .summary{position:static}
+        .stickybar{display:flex}
+        section{padding:42px 0}
+      }
+      @media (max-width:480px){.trust{grid-template-columns:1fr}.mock-kpi{grid-template-columns:1fr 1fr}}
+      @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+    </style>
+  </head>
+  <body>
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="wrap hero-in">
+        <div class="brand">
+          <span class="brand-mark">R$</span>
+          <span>RMLabs Finance<small>Auditoria Financeira para PMEs</small></span>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <span class="pill"><i></i> Teste grátis por 3 dias — sem compromisso</span>
+            <h1>Sua empresa pode estar <em>perdendo dinheiro</em> todo mês — sem você perceber.</h1>
+            <p class="lead">O Auditoria de Vazamento Financeiro PME cruza suas movimentações, aponta cobranças duplicadas, taxas escondidas, assinaturas esquecidas e despesas fora do padrão — e transforma cada achado em um plano de ação para estancar a perda.</p>
+            <div class="cta-row">
+              <a class="btn btn-gold" href="https://rmlabs.streamlit.app/" target="_blank" rel="noopener">Testar grátis por 3 dias →</a>
+              <a class="btn btn-whats" href="https://wa.me/5519988234495?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20Auditoria%20de%20Vazamento%20Financeiro%20PME." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Falar no WhatsApp</a>
+              <a class="btn btn-ghost" href="#planos">Ver planos e preços</a>
+            </div>
+            <p class="micro">A partir de <strong>R$ 49,90/mês</strong> · Assinatura mensal, cancele quando quiser · Pagamento seguro pela Kiwify<br /><a href="#fundador" style="color:var(--gold-2);font-weight:800">Oferta de fundador: 1º mês grátis e R$ 34,90/mês por 12 meses — só 5 vagas →</a></p>
+          </div>
+
+          <div class="mock" aria-label="Exemplo ilustrativo do painel de auditoria">
+            <div class="mock-top"><b>Painel de auditoria</b><span>Exemplo ilustrativo</span></div>
+            <div class="mock-body">
+              <div class="mock-kpi">
+                <div class="kpi"><small>Vazamentos detectados</small><strong class="down">7 alertas</strong></div>
+                <div class="kpi"><small>Plano de ação 5W2H</small><strong class="up">Em andamento</strong></div>
+              </div>
+              <div class="finding"><span class="tag tag-red">Alto</span><div><b>Taxa cobrada em duplicidade</b><p>Mesma tarifa debitada duas vezes no mesmo mês.</p></div></div>
+              <div class="finding"><span class="tag tag-amber">Médio</span><div><b>Assinatura sem uso</b><p>Serviço recorrente sem movimentação recente.</p></div></div>
+              <div class="finding"><span class="tag tag-amber">Médio</span><div><b>Despesa fora do padrão</b><p>Gasto bem acima da média histórica da categoria.</p></div></div>
+              <div class="finding"><span class="tag tag-green">IA</span><div><b>Anomalia sinalizada pela IA</b><p>Padrão incomum identificado para sua revisão.</p></div></div>
+            </div>
+            <p class="mock-note">Tela ilustrativa com os tipos de vazamento que a auditoria procura. Seus resultados vêm dos seus próprios dados.</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- FUNDADOR -->
+    <section style="padding:36px 0 0" id="fundador">
+      <div class="wrap">
+        <div class="founder">
+          <div>
+            <span class="founder-flag">Oferta de fundador · Só 5 vagas</span>
+            <h2>1º mês grátis e <em>R$ 34,90/mês</em> travado por 12 meses</h2>
+            <p>Condição especial de lançamento para o Plano Base (Essencial), para as 5 primeiras empresas que entrarem como fundadoras.</p>
+            <ul>
+              <li><strong>1º mês grátis</strong> — você começa sem pagar a primeira mensalidade</li>
+              <li><strong>R$ 34,90/mês por 12 meses</strong> — em vez de R$ 49,90/mês, com o preço travado durante todo o período</li>
+              <li><strong>Só para o Plano Base/Essencial</strong> — módulos adicionais seguem por R$ 19,90/mês cada, quando quiser</li>
+              <li><strong>Em troca:</strong> feedback semanal sobre o uso e um depoimento sobre a sua experiência</li>
+            </ul>
+          </div>
+          <aside class="founder-side">
+            <small>Plano Base · Oferta de fundador</small>
+            <div class="founder-price"><span class="old">R$ 49,90</span><span class="new">R$ 34,90</span><span class="per">/mês por 12 meses</span></div>
+            <p><strong style="color:#0B1F4A">1º mês grátis.</strong> Depois, R$ 34,90/mês travado por 12 meses. São apenas 5 vagas, preenchidas por ordem de confirmação no WhatsApp.</p>
+            <a class="btn btn-whats" href="https://wa.me/5519988234495?text=Ol%C3%A1!%20Quero%20uma%20das%205%20vagas%20de%20fundador%20da%20Auditoria%20de%20Vazamento%20Financeiro%20PME%20(R%24%2034%2C90%2Fm%C3%AAs%2C%201%C2%BA%20m%C3%AAs%20gr%C3%A1tis)." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Quero uma vaga de fundador</a>
+            <p class="note">Confirmação e ativação combinadas na conversa, sem compromisso antes de confirmar.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOR -->
+    <section>
+      <div class="wrap">
+        <p class="kicker">O problema</p>
+        <h2>Vazamento financeiro não aparece no extrato como “vazamento”</h2>
+        <p class="sub">Ele se esconde em valores pequenos e recorrentes. Sozinhos parecem inofensivos — somados ao longo de 12 meses, viram um custo que sua empresa não precisava ter.</p>
+        <div class="pain-grid">
+          <article class="pain"><span class="n">01</span><h3>Cobranças duplicadas e taxas escondidas</h3><p>Tarifas debitadas duas vezes, reajustes não percebidos e encargos que ninguém conferiu linha a linha.</p></article>
+          <article class="pain"><span class="n">02</span><h3>Assinaturas e contratos esquecidos</h3><p>Serviços que a empresa continua pagando mesmo sem usar — mês após mês, no piloto automático.</p></article>
+          <article class="pain"><span class="n">03</span><h3>Despesas fora do padrão</h3><p>Gastos que fogem da média da categoria e só aparecem quando alguém compara período com período.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section style="padding-top:0">
+      <div class="wrap">
+        <p class="kicker">Como funciona</p>
+        <h2>Da auditoria ao plano de ação em 3 passos</h2>
+        <p class="sub">Sem planilha gigante e sem depender de uma revisão manual que nunca entra na agenda.</p>
+        <div class="steps">
+          <article class="step"><h3>Você lança suas movimentações</h3><p>Cadastre receitas e despesas no app e mantenha seu financeiro organizado em um só lugar.</p></article>
+          <article class="step"><h3>A auditoria aponta os vazamentos</h3><p>O sistema analisa seus dados, sinaliza anomalias — inclusive com o módulo de IA — e prioriza o que merece atenção.</p></article>
+          <article class="step"><h3>Você corrige com plano 5W2H</h3><p>Cada achado vira uma ação com responsável, prazo e acompanhamento no módulo Economia &amp; 5W2H.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MONTE SEU PLANO -->
+    <section style="padding-top:0" id="montar">
+      <div class="wrap">
+        <p class="kicker">Monte do seu jeito</p>
+        <h2>Comece no essencial. Adicione só o que precisar.</h2>
+        <p class="sub">O plano base custa R$ 49,90/mês. Cada módulo adicional sai por R$ 19,90/mês — e com os 5 módulos você fecha o Completo por R$ 149,40/mês. Toque nos módulos e veja o total na hora.</p>
+
+        <div class="calc">
+          <div class="panel">
+            <h3>Sua assinatura</h3>
+            <p class="hint">O base já vem incluído. Marque os módulos que fazem sentido para a sua empresa:</p>
+            <div class="base-row">
+              <div><b>Auditoria de Vazamento Financeiro PME — Base</b><span>Auditoria das movimentações, alertas de vazamento e organização financeira no app.</span></div>
+              <span class="price">R$ 49,90<span style="font-family:Manrope,sans-serif;font-weight:600">/mês</span></span>
+            </div>
+
+            <label class="mod"><input type="checkbox" class="mod-check" data-name="Dashboards" /><span><b>Dashboards</b><small>Painéis visuais para acompanhar a saúde financeira da empresa sem montar relatório na mão.</small></span><span class="price">+ R$ 19,90/mês</span></label>
+            <label class="mod"><input type="checkbox" class="mod-check" data-name="Projeção" /><span><b>Projeção</b><small>Projeções financeiras para enxergar os próximos meses antes de decidir e gastar.</small></span><span class="price">+ R$ 19,90/mês</span></label>
+            <label class="mod"><input type="checkbox" class="mod-check" data-name="Anomalias IA" /><span><b>Anomalias IA</b><small>Inteligência artificial que sinaliza padrões incomuns e despesas fora do comportamento esperado.</small></span><span class="price">+ R$ 19,90/mês</span></label>
+            <label class="mod"><input type="checkbox" class="mod-check" data-name="Economia &amp; 5W2H" /><span><b>Economia &amp; 5W2H</b><small>Transforme cada vazamento em plano de ação 5W2H, com responsável, prazo e economia acompanhada.</small></span><span class="price">+ R$ 19,90/mês</span></label>
+            <label class="mod"><input type="checkbox" class="mod-check" data-name="Webhook" /><span><b>Webhook</b><small>Integração via webhook para conectar a auditoria às suas outras ferramentas e automações.</small></span><span class="price">+ R$ 19,90/mês</span></label>
+          </div>
+
+          <aside class="summary" aria-live="polite">
+            <h3>Seu total mensal</h3>
+            <div class="total"><span id="totalValue">R$ 49,90</span> <small>/mês</small></div>
+            <span class="badge-complete" id="completeBadge">✓ Plano Completo — todos os módulos incluídos</span>
+            <ul id="summaryList">
+              <li><span>Plano Base</span><span class="mono">R$ 49,90</span></li>
+            </ul>
+            <a class="btn btn-gold" href="https://pay.kiwify.com.br/2uDuxnc" target="_blank" rel="noopener">Assinar pela Kiwify →</a>
+            <p class="note">Ou <a href="https://rmlabs.streamlit.app/" target="_blank" rel="noopener" style="color:#fff;font-weight:800">teste grátis por 3 dias no app</a> antes de assinar. Os módulos adicionais são oferecidos como complementos no checkout.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANOS -->
+    <section style="padding-top:0" id="planos">
+      <div class="wrap">
+        <p class="kicker">Planos</p>
+        <h2>Preço simples, sem taxa escondida</h2>
+        <p class="sub">Assinatura mensal com renovação automática até você cancelar. Sem fidelidade.</p>
+        <div class="plans">
+          <article class="plan">
+            <h3>Essencial</h3>
+            <p class="desc">Para começar a enxergar os vazamentos e organizar o financeiro da PME.</p>
+            <div class="amount">R$ 49,90 <small>/mês</small></div>
+            <p style="background:var(--gold-soft);border-radius:10px;padding:9px 12px;font-size:.88rem;margin:12px 0 0"><strong>Oferta de fundador:</strong> 1º mês grátis e <strong>R$ 34,90/mês travado por 12 meses</strong> — só 5 vagas. <a href="#fundador" style="font-weight:800">Ver condições →</a></p>
+            <ul>
+              <li>Auditoria de vazamento financeiro</li>
+              <li>Alertas de cobranças e despesas suspeitas</li>
+              <li>Organização de receitas e despesas no app</li>
+              <li>Módulos adicionais por R$ 19,90/mês cada, quando quiser</li>
+              <li>Teste grátis de 3 dias no app</li>
+            </ul>
+            <a class="btn btn-outline" href="https://pay.kiwify.com.br/2uDuxnc" target="_blank" rel="noopener">Assinar o Essencial</a>
+          </article>
+
+          <article class="plan featured">
+            <span class="flag">Mais completo</span>
+            <h3>Completo</h3>
+            <p class="desc">Todos os módulos liberados: visão total, IA e plano de ação para corrigir cada vazamento.</p>
+            <div class="amount">R$ 149,40 <small>/mês</small></div>
+            <ul>
+              <li>Tudo do Essencial</li>
+              <li>Dashboards</li>
+              <li>Projeção financeira</li>
+              <li>Anomalias IA</li>
+              <li>Economia &amp; 5W2H</li>
+              <li>Webhook para integrações</li>
+            </ul>
+            <a class="btn btn-navy" href="https://pay.kiwify.com.br/2uDuxnc" target="_blank" rel="noopener">Assinar o Completo</a>
+          </article>
+        </div>
+        <p style="color:var(--muted);font-size:.9rem;margin:16px 0 0">Prefere montar módulo a módulo? Use o simulador acima — o valor é o mesmo: base + R$ 19,90 por módulo. No checkout da Kiwify, os módulos aparecem como complementos da assinatura.</p>
+      </div>
+    </section>
+
+    <!-- CONFIANÇA -->
+    <section style="padding-top:0">
+      <div class="wrap">
+        <p class="kicker">Segurança e controle</p>
+        <h2>Seus dados financeiros, tratados com seriedade</h2>
+        <p class="sub">O app foi construído com camadas de proteção para dados sensíveis de empresas.</p>
+        <div class="trust">
+          <div><b>Acesso protegido</b><p>Login com senha e autenticação em duas etapas (MFA) disponível na conta.</p></div>
+          <div><b>Dados isolados por empresa</b><p>Regras de acesso no banco de dados para cada cliente ver somente os próprios dados.</p></div>
+          <div><b>Backup semanal</b><p>Cópias de segurança recorrentes dos dados da plataforma.</p></div>
+          <div><b>Pagamento via Kiwify</b><p>Assinatura processada pela Kiwify, com renovação mensal e cancelamento quando quiser.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section style="padding-top:0">
+      <div class="wrap">
+        <p class="kicker">Perguntas frequentes</p>
+        <h2>Antes de começar</h2>
+        <p class="sub">O essencial, sem letra miúda.</p>
+
+        <details><summary>Como funciona a oferta de fundador?</summary><p>São 5 vagas para o Plano Base/Essencial: o 1º mês é grátis e, depois, a mensalidade fica em R$ 34,90/mês — em vez de R$ 49,90/mês — travada por 12 meses. Em troca, a empresa fundadora envia um feedback semanal sobre o uso e um depoimento sobre a experiência. Para pedir uma vaga, fale pelo WhatsApp no botão da <a href="#fundador">seção de fundador</a> desta página.</p></details>
+        <details><summary>Como funciona o teste grátis de 3 dias?</summary><p>Você entra no app em <a href="https://rmlabs.streamlit.app/" target="_blank" rel="noopener">rmlabs.streamlit.app</a>, cria sua conta e ativa o período de teste de 3 dias para conhecer a auditoria com os seus próprios dados. Se fizer sentido, você assina depois pela Kiwify.</p></details>
+        <details><summary>Preciso assinar o plano Completo?</summary><p>Não. Você pode começar só com o Essencial (R$ 49,90/mês) e adicionar os módulos que precisar por R$ 19,90/mês cada: Dashboards, Projeção, Anomalias IA, Economia &amp; 5W2H e Webhook. Com os 5, o total é o do Completo: R$ 149,40/mês.</p></details>
+        <details><summary>Como é feita a cobrança?</summary><p>A assinatura é mensal, vendida pela Kiwify, com renovação automática até o cancelamento. O checkout principal é o da assinatura mensal de R$ 49,90 — os módulos adicionais são oferecidos como complementos dentro do checkout.</p></details>
+        <details><summary>Posso cancelar quando quiser?</summary><p>Sim. É uma assinatura mensal sem fidelidade: você cancela e a renovação para. Sem multa descrita nesta oferta.</p></details>
+        <details><summary>Para que tipo de empresa é?</summary><p>Para PMEs que movimentam dinheiro todo mês e não têm tempo de conferir cada tarifa, assinatura e despesa linha a linha — justamente onde os vazamentos costumam se esconder.</p></details>
+        <details><summary>O app substitui meu contador?</summary><p>Não. Ele é uma ferramenta de auditoria e organização financeira: aponta vazamentos e ajuda a corrigi-los com plano de ação. Ele não substitui contabilidade nem consultoria profissional.</p></details>
+      </div>
+    </section>
+
+    <!-- FINAL -->
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="final">
+          <h2>Quanto sua empresa perde por mês sem saber?</h2>
+          <p>Ative o teste grátis de 3 dias, rode a primeira auditoria com os seus dados e veja com os próprios olhos onde estão os vazamentos.</p>
+          <div class="cta-row">
+            <a class="btn btn-gold" href="https://rmlabs.streamlit.app/" target="_blank" rel="noopener">Testar grátis por 3 dias →</a>
+            <a class="btn btn-whats" href="https://wa.me/5519988234495?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20Auditoria%20de%20Vazamento%20Financeiro%20PME." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Falar no WhatsApp</a>
+            <a class="btn btn-ghost" href="https://pay.kiwify.com.br/2uDuxnc" target="_blank" rel="noopener">Ir direto para a assinatura</a>
+          </div>
+          <p class="micro">A partir de R$ 49,90/mês · Cancele quando quiser</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <span><strong>RMLabs Finance</strong> — Auditoria de Vazamento Financeiro PME</span>
+        <span><a href="https://rmlabs.streamlit.app/" target="_blank" rel="noopener">Acessar o app</a> · <a href="https://pay.kiwify.com.br/2uDuxnc" target="_blank" rel="noopener">Assinar pela Kiwify</a></span>
+      </div>
+    </footer>
+
+    <div class="stickybar">
+      <div class="txt"><b id="stickyTotal">R$ 49,90/mês</b><span>Teste grátis por 3 dias</span></div>
+      <a class="btn btn-gold" href="https://rmlabs.streamlit.app/" target="_blank" rel="noopener">Testar grátis</a>
+    </div>
+
+    <script>
+      (function(){
+        var BASE = 49.90, MOD = 19.90;
+        var checks = Array.prototype.slice.call(document.querySelectorAll('.mod-check'));
+        var totalEl = document.getElementById('totalValue');
+        var listEl = document.getElementById('summaryList');
+        var badge = document.getElementById('completeBadge');
+        var sticky = document.getElementById('stickyTotal');
+        function fmt(v){ return 'R$ ' + v.toFixed(2).replace('.', ','); }
+        function render(){
+          var selected = checks.filter(function(c){ return c.checked; });
+          var total = BASE + selected.length * MOD;
+          totalEl.textContent = fmt(total);
+          sticky.textContent = fmt(total) + '/mês' + (selected.length === 5 ? ' · Completo' : selected.length ? ' · ' + selected.length + (selected.length === 1 ? ' módulo' : ' módulos') : '');
+          var html = '<li><span>Plano Base</span><span class="mono">' + fmt(BASE) + '</span></li>';
+          selected.forEach(function(c){
+            html += '<li><span>' + c.getAttribute('data-name') + '</span><span class="mono">' + fmt(MOD) + '</span></li>';
+          });
+          if(!selected.length){ html += '<li><span style="color:#AFC0E4">Nenhum módulo adicional</span><span class="mono">—</span></li>'; }
+          listEl.innerHTML = html;
+          badge.classList.toggle('show', selected.length === 5);
+        }
+        checks.forEach(function(c){ c.addEventListener('change', render); });
+        render();
+      })();
+    </script>
+  </body>
+</html>
